@@ -9,7 +9,7 @@
   },
   "project": "MC1Recomp",
   "status": "released",
-  "targets": ["Windows"],
+  "targets": ["Windows", "Linux"],
   "toolchain": "ps2-native-recomp",
   "approach": "Static recompilation with widescreen, 60 FPS and higher resolutions",
   "maintainers": [

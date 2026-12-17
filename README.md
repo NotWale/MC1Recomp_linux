@@ -78,6 +78,31 @@ bash tools/build.sh "/c/Games/Midnight Club - Street Racing (USA).iso"
 
 The first build takes a while. Code the first build did not see is translated while you play and kept for next time.
 
+## Linux
+
+The game also builds and runs on Linux (made for Arch; other distributions need the same packages under their own names). It
+draws with Vulkan instead of Direct3D 12. The launcher is `MC1Recomp.sh` (`hub/mc1recomp.sh`), which starts the game exactly
+as `MC1Recomp.exe` does, with the same options and the same `settings.ini`.
+
+You need these Arch packages: `git cmake ninja clang python sdl2-compat unzip curl`, `vulkan-icd-loader` and your graphics
+card's Vulkan driver (`vulkan-radeon`, `vulkan-intel` or `nvidia-utils`). `zenity` or `kdialog` is optional; it gives the
+launcher its file picker and settings dialog.
+
+```bash
+git clone --recursive https://github.com/jcoker85/MC1Recomp.git
+cd MC1Recomp
+bash tools/build-linux.sh --install-deps ~/Games/"Midnight Club - Street Racing (USA).iso"
+./MC1Recomp.sh                 # play; asks for the disc image the first time
+./MC1Recomp.sh --settings      # Graphics options (dialog), or: ./MC1Recomp.sh --set widescreen=1 --set 60fps=1
+```
+
+`--install-deps` installs whatever is missing with `pacman` (it asks for sudo). Leave it out if you'd rather install the
+packages yourself. `tools/build-linux.sh` does the same steps as `tools/build.sh`. It then puts `MC1Recomp.sh`, `games.txt` and
+`MC1Recomp.desktop` (for `~/.local/share/applications`) in the repository folder. To change the controls, press F1 in the game.
+`bash tools/package_release_linux.sh` packs a release as `dist/MC1Recomp-<version>-linux-x86_64.tar.gz`. Players need SDL2 and
+Vulkan. They also need AVX2 when the build machine had it; build with `PS2_AVX2=0` for a release that runs on any x86-64 CPU.
+The launcher's box art, icon and on-screen controls page are only in the Windows launcher.
+
 ## What is and is not in this repository
 
 The repository holds the launcher, patches, build files and documentation. It does **not** contain disc images, the game's
@@ -128,7 +153,8 @@ the game runs, it reads its data from your disc image.
     interpreter is no longer used at all (3.2 million runs before), the replay stays the same at all 580 checkpoints, and
     it runs about 2.5 % faster (0.3 ms a frame).
 - `ps2-native-recomp/`: the toolkit, as a git submodule.
-- `tools/`: the build script, the release packaging script and `mips.py` (a small R5900 disassembler and
+- `hub/mc1recomp.sh`: the Linux launcher (installed as `MC1Recomp.sh` by `tools/build-linux.sh`).
+- `tools/`: the build scripts (`build.sh` for Windows, `build-linux.sh` for Linux), the release packaging scripts and `mips.py` (a small R5900 disassembler and
   address-reference finder used to trace the game's code).
 
 ## Credits

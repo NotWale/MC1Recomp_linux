@@ -27,10 +27,13 @@ SLUS_*
 # Build outputs
 /MC1Recomp.exe
 /MC1Recomp.exe.old
+/MC1Recomp.sh
+/MC1Recomp.desktop
 /games.txt
 /hub/build/
 /dist/
 *.log
+/release/
 
 # Written by the launcher at run time
 /settings.ini
