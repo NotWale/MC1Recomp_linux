@@ -89,7 +89,7 @@ card's Vulkan driver (`vulkan-radeon`, `vulkan-intel` or `nvidia-utils`). `zenit
 launcher its file picker and settings dialog.
 
 ```bash
-git clone --recursive https://github.com/jcoker85/MC1Recomp.git
+git clone --recursive https://github.com/NotWale/MC1Recomp_linux
 cd MC1Recomp
 bash tools/build-linux.sh --install-deps ~/Games/"Midnight Club - Street Racing (USA).iso"
 ./MC1Recomp.sh                 # play; asks for the disc image the first time
